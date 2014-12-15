@@ -159,11 +159,12 @@ Just one last step before getting your Mvvm pattern to work, in order to be prep
 And now, if everything went good, you can compile and test your app ;-)
 
 ### Summary
-To summarize, when you want to use Binding, you need to : 
-*Import nuget packages
-*Change the BuildAction of the ActivityDescription.json file to BindingProcess
-*Create your ViewModel
-*Create your View
-*Create your Activity
-*Add the association between your View and your Activity in the ActivityDescription.json file
-*Build and enjoy :-)
+To summarize, when you want to use Binding, you need to :  
+* Import nuget packages
+* Change the BuildAction of the ActivityDescription.json file to BindingProcess
+* Create your ViewModel
+* Create your View
+* Create your Activity
+* Add the association between your View and your Activity in the ActivityDescription.json file
+* Build and enjoy :-)
+
