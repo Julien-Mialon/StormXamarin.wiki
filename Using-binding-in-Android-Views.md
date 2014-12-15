@@ -12,6 +12,7 @@ This will create an ActivityDescription.json file on the root of your project, y
 In order to initialize our IoC system and all of our services, we need to create the MyApplication.cs file (you could named it as you want) to hook on application start process. Copy/Paste the code below in it (more explanation in the code)
 ```c#
 [Application]
+//This must inherit ApplicationBase
 public class MyApplication : ApplicationBase
 {
     //Default constructor, mandatory otherwise your app won't start
@@ -31,7 +32,84 @@ public class MyApplication : ApplicationBase
 ```
 
 ### Creating your ViewModel
-Now, we create the ViewModel which will then be used by our View. In order to be used next
+Now, we create the ViewModel which will then be used by our View. This ViewModel could be placed in a PCL (Portable Class Library) project. We will not do this here for simplicity.
+We will create a MainViewModel class which will handle the "Home" page of our application. In order to demonstrate how binding work, let's say we want this page to have : 
+*An input text where the user can type his name
+*A button to validate his input
+*A Label to display "Hello" followed by the name he enters
+To handle this process in our ViewModel, we need two string property (one for the input text and the other for the label text) and a command which will be bind to the click event of the button.
+So our ViewModel will looks like this : 
+```c#
+public class MainViewModel : ViewModelBase
+{
+	private string _inputText;
+	private string _labelText;
+
+	// Property for the input text field 
+	public string InputText
+	{
+		get { return _inputText; }
+		set { SetProperty(ref _inputText, value); }
+	}
+
+	// Property for the text to display
+	public string LabelText
+	{
+		get { return _labelText; }
+		set { SetProperty(ref _labelText, value); }
+	}
+
+	// The command bound to the button click 
+	public ICommand ButtonCommand { get; private set; }
+
+	public MainViewModel(IContainer container) : base(container)
+	{
+		// Associate the command with function 
+		ButtonCommand = new DelegateCommand(ButtonAction);
+	}
+
+	private void ButtonAction()
+	{
+		// Update text of label
+		LabelText = string.Format("Hello {0} !", InputText);
+	}
+}
+```
+
+### Creating the Android view
+Until now, everything should look the same for you as if you were doing Mvvm on Windows Phone or anything else like this. Now things will change a little bit.
+With Xamarin, your views are supposed to be in Resources/layout/ and they are *.axml files. But here, since we want to create views which support bindings, we need to change this a little bit so, create a Views subfolders in your project and then add an xml file named Main.xml.
+This file will contains the following code in order to handle the scenario we defined earlier.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+			  android:orientation="vertical"
+			  android:layout_width="fill_parent"
+			  android:layout_height="fill_parent">
+	
+	<EditText android:layout_width="fill_parent"
+			  android:layout_height="60dp"
+			  text="{Binding InputText, Mode=TwoWay, UpdateEvent=TextChanged}"
+			  />
+	
+	<Button android:layout_width="fill_parent"
+			android:layout_height="wrap_content"
+			android:text="OK"
+			click="{Binding ButtonCommand}" />
+	
+	<TextView android:layout_width="fill_parent"
+			  android:layout_height="wrap_content"
+			  text="{Binding LabelText}"
+			  />
+</LinearLayout>
+```
+Here, most people familiar with Android views should see there are some differents. First, when you use binding in Android view, you don't need to specify the xml namespace before the attribute (you know, the android: prefix everywhere) otherwise, the attribute name stay the same. (To be more general, it must match a property or event name in the object but it's case insensitive).
+
+So let's analyse a little bit the use of binding. For instance in the label TextView, we have `text="{Binding LabelText}"` this means the Text property of the TextView will take the value of the property LabelText in our context (here our ViewModel) and will be updated any time PropertyChanged on LabelText will be raised.
+
+The binding on the button click `click="{Binding ButtonCommand}"` looks pretty much the same except that Click is an event and not a property.
+
+But the Input text field on top of the file is a little bit harder, `text="{Binding InputText, Mode=TwoWay, UpdateEvent=TextChanged}"` this means that the Text property will be bound to the InputText property of the ViewModel. But with a Mode=TwoWay it allow update in the "normal" way (from ViewModel to View) but also in the other way (from View to ViewModel). In order to help him to know when to update in this other way, we need to specify the UpdateEvent with the name of the event which will be triggered when the property changed in the EditText. (here : TextChanged)
 
 ### Creating your activity
 Let's say you want to create an Activity named MainActivity, and let's say we will create it on an Activities subfolder. The code of the activity will mainly looks like this : 
