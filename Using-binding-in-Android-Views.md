@@ -111,45 +111,59 @@ The binding on the button click `click="{Binding ButtonCommand}"` looks pretty m
 
 But the Input text field on top of the file is a little bit harder, `text="{Binding InputText, Mode=TwoWay, UpdateEvent=TextChanged}"` this means that the Text property will be bound to the InputText property of the ViewModel. But with a Mode=TwoWay it allow update in the "normal" way (from ViewModel to View) but also in the other way (from View to ViewModel). In order to help him to know when to update in this other way, we need to specify the UpdateEvent with the name of the event which will be triggered when the property changed in the EditText. (here : TextChanged)
 
+_For more information on how to use different types of bindings, check this page : [Binding details on Android](https://github.com/Julien-Mialon/StormXamarin/wiki/Binding-details-on-Android)_
+
 ### Creating your activity
-Let's say you want to create an Activity named MainActivity, and let's say we will create it on an Activities subfolder. The code of the activity will mainly looks like this : 
+Now that we have our View and our ViewModel, let's create our MainActivity. The code is available below : 
 ```c#
-using System;
-using Android.App;
-using Android.OS;
-using Android.Widget;
-using Storm.Mvvm;
-using Storm.Mvvm.Bindings;
-using TestApp.Android.Converters;
-
-namespace TestApp.Android.Activities
+[Activity(Label = "TestApp.Android", MainLauncher = true, Icon = "@drawable/icon")]
+public partial class MainActivity : ActivityBase
 {
-	[Activity(Label = "TestApp.Android", MainLauncher = true, Icon = "@drawable/icon")]
-	public partial class MainActivity : ActivityBase
+	protected override void OnCreate(Bundle bundle)
 	{
-		private string _myString;
+		base.OnCreate(bundle);
 
-		private Random _generator = new Random((int)DateTime.Now.Ticks);
-
-		[Binding("InputText", Converter = typeof(StringToUpperConverter))]
-		public string MyString
-		{
-			get { return _myString; }
-			set
-			{
-				_myString = value;
-				Toast.MakeText(this, "I just changed !", ToastLength.Short);
-			}
-		}
-
-		protected override void OnCreate(Bundle bundle)
-		{
-			base.OnCreate(bundle);
-
-			// Set our view from the "main" layout resource
-			SetContentView(Resource.Layout.Main);
-			
-		}
+		// Set our view from the "main" layout resource
+		SetContentView(Resource.Layout.Main);
+		// Set the ViewModel you want to associate with the view
+		SetViewModel(new MainViewModel(AndroidContainer.GetInstance()));
 	}
 }
 ```
+Here, you can obviously use things like ViewModelLocators to get your ViewModel.
+
+### Nearly finished
+Just one last step before getting your Mvvm pattern to work, in order to be preprocessed, the binding preprocessing system need to know which activity are associated with which views and where are they. This will be defined in the ActivityDescription.json file we talk in the beginning of this.
+```javascript
+{
+    "list": [
+        {
+            "activity": {
+                //The name of the output file where some code will be generated. This file is auto-included during compilation process
+                "outputFile": "MainActivity.ui.cs",
+                //The namespace where the Activity is
+                "namespaceName": "Sample.Activities",
+                //The name of our Activity
+                "className": "MainActivity"
+            },
+            "view": {
+                //The path to the view file relative to this json file
+                "inputFile": "Views/Main.xml",
+                //The name of the output file, this will impact the name of the layout resource in your package
+                "outputFile": "Main.axml"
+            }
+        }
+	]
+}
+```
+And now, if everything went good, you can compile and test your app ;-)
+
+### Summary
+To summarize, when you want to use Binding, you need to : 
+*Import nuget packages
+*Change the BuildAction of the ActivityDescription.json file to BindingProcess
+*Create your ViewModel
+*Create your View
+*Create your Activity
+*Add the association between your View and your Activity in the ActivityDescription.json file
+*Build and enjoy :-)
