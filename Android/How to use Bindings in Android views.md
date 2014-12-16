@@ -117,7 +117,7 @@ But the Input text field on top of the file is a little bit harder, `text="{Bind
           />
 ```
 
-_For more information on how to use different types of bindings, check this page : [Binding details on Android](https://github.com/Julien-Mialon/StormXamarin/wiki/Binding-details-on-Android)_
+_For more information on how to use different types of bindings, check this page : [Binding details on Android](Advanced-binding-for-Android)_
 ***
 ### Creating your activity
 Now that we have our View and our ViewModel, let's create our MainActivity. The code is available below : 
