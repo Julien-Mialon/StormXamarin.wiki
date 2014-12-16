@@ -3,11 +3,11 @@
 The goal of this is to allow you to use Mvvm with binding just like in Xaml but in Android views.
 
 **_Binding is not supported on Adapter properties for now, but it's planned to be_**
-
+***
 ### Setting up your project
 First of all, you need to import both nuget packages ([Storm.Mvvm](https://www.nuget.org/packages/Storm.Mvvm/) and [Storm.Mvvm.Android](https://www.nuget.org/packages/Storm.Mvvm.Android/)) in your Android project.
 This will create an ActivityDescription.json file on the root of your project, you need to change the build action of this file to BindingProcess. (Use right-click => properties on the file and changed the build action using the dropdown list.) In case the option is not available in the dropdown list, unload and reload your project.
-
+***
 ### Initializing IoC and services
 In order to initialize our IoC system and all of our services, we need to create the MyApplication.cs file (you could named it as you want) to hook on application start process. Copy/Paste the code below in it (more explanation in the code)
 ```c#
@@ -30,7 +30,7 @@ public class MyApplication : ApplicationBase
 	}
 }
 ```
-
+***
 ### Creating your ViewModel
 Now, we create the ViewModel which will then be used by our View. This ViewModel could be placed in a PCL (Portable Class Library) project. We will not do this here for simplicity.
 We will create a MainViewModel class which will handle the "Home" page of our application. In order to demonstrate how binding work, let's say we want this page to have : 
@@ -75,7 +75,7 @@ public class MainViewModel : ViewModelBase
 	}
 }
 ```
-
+***
 ### Creating the Android view
 Until now, everything should look the same for you as if you were doing Mvvm on Windows Phone or anything else like this. Now things will change a little bit.
 With Xamarin, your views are supposed to be in Resources/layout/ and they are *.axml files. But here, since we want to create views which support bindings, we need to change this a little bit so, create a Views subfolders in your project and then add an xml file named Main.xml.
@@ -111,8 +111,14 @@ The binding on the button click `click="{Binding ButtonCommand}"` looks pretty m
 
 But the Input text field on top of the file is a little bit harder, `text="{Binding InputText, Mode=TwoWay, UpdateEvent=TextChanged}"` this means that the Text property will be bound to the InputText property of the ViewModel. But with a Mode=TwoWay it allow update in the "normal" way (from ViewModel to View) but also in the other way (from View to ViewModel). In order to help him to know when to update in this other way, we need to specify the UpdateEvent with the name of the event which will be triggered when the property changed in the EditText. (here : TextChanged)
 
-_For more information on how to use different types of bindings, check this page : [Binding details on Android](https://github.com/Julien-Mialon/StormXamarin/wiki/Binding-details-on-Android)_
+**If you need to set an android:id to an element, set it this way (do not prefix it with @+id/) : **
+```xml
+<EditText android:id="MyInputText"
+          />
+```
 
+_For more information on how to use different types of bindings, check this page : [Binding details on Android](https://github.com/Julien-Mialon/StormXamarin/wiki/Binding-details-on-Android)_
+***
 ### Creating your activity
 Now that we have our View and our ViewModel, let's create our MainActivity. The code is available below : 
 ```c#
@@ -132,7 +138,7 @@ public partial class MainActivity : ActivityBase
 }
 ```
 Here, you can obviously use things like ViewModelLocators to get your ViewModel.
-
+***
 ### Nearly finished
 Just one last step before getting your Mvvm pattern to work, in order to be preprocessed, the binding preprocessing system need to know which activity are associated with which views and where are they. This will be defined in the ActivityDescription.json file we talk in the beginning of this.
 ```javascript
@@ -158,7 +164,7 @@ Just one last step before getting your Mvvm pattern to work, in order to be prep
 }
 ```
 And now, if everything went good, you can compile and test your app ;-)
-
+***
 ### Summary
 To summarize, when you want to use Binding, you need to :  
 * Import nuget packages
