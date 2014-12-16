@@ -117,6 +117,7 @@ _For more information on how to use different types of bindings, check this page
 Now that we have our View and our ViewModel, let's create our MainActivity. The code is available below : 
 ```c#
 [Activity(Label = "TestApp.Android", MainLauncher = true, Icon = "@drawable/icon")]
+// Do not forget to make the Activity partial and inherits ActivityBase
 public partial class MainActivity : ActivityBase
 {
 	protected override void OnCreate(Bundle bundle)
