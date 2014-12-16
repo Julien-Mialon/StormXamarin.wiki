@@ -1,0 +1,48 @@
+In order to create a Dialog with Android, you must create an Xml view file exactly like a page. Next you have to create a class which extend AlertDialogFragmentBase or DialogFragmentBase if you want or not have some buttons on the bottom of the dialog and a default layout for Title and Message.
+__Warning : This class must be partial !__
+
+In both case, you have to implement two abstracts methods : 
+```c#
+protected override View CreateView(LayoutInflater inflater, ViewGroup container)
+{
+    // Here, inflate the view you want to associate with your Fragment
+	return inflater.Inflate(Resource.Layout.MainDialogFragment, container, false);
+}
+
+protected override ViewModelBase CreateViewModel()
+{
+    // Here, return an instance of the ViewModel which control the Fragment
+	return new MainDialogViewModel();
+}
+```
+
+*** 
+### AlertDialogFragmentBase specific process
+If you extend AlertDialogFragmentBase, you also have to set a value for Title and Message properties and also to add buttons you want. For this, in your constructor, just set those property like this : 
+```c#
+public MainDialogFragment()
+{
+	Title = "My Title";
+	Message = "My Message";
+	Buttons.Add(DialogsButton.Positive, "Ok");
+	Buttons.Add(DialogsButton.Negative, "Cancel");
+	Buttons.Add(DialogsButton.Neutral, "Skip");
+}
+```
+***
+
+Then, just like Activity, you have to declare the association between your Fragment and the View in the ActivityDescription.json file.
+```javascript
+{
+    //instead of activity, use fragment name
+	"fragment": {
+		"outputFile": "MainDialogFragment.ui.cs",
+		"className": "MainDialogFragment",
+		"namespaceName": "Sample.Fragments"
+	},
+	"view": {
+		"inputFile": "Views/MainDialogFragment.xml",
+		"outputFile": "MainDialogFragment.axml"
+	}
+}
+```
