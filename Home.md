@@ -7,8 +7,8 @@ Nuget packages :
 Access documentation : 
 
 _Common_
-* [How to create a ViewModel ?](https://github.com/Julien-Mialon/StormXamarin/wiki/How-to-create-a-ViewModel)
-
+* [How to create a ViewModel ?](How-to-create-a-ViewModel)
+* [How to use NavigationService and pass parameters ?](How-to-use-NavigationService)
 _Android_
-* [How to use Bindings in Android views ?](https://github.com/Julien-Mialon/StormXamarin/wiki/How-to-use-Bindings-in-Android-views)
+* [How to use Bindings in Android views ?](How-to-use-Bindings-in-Android-views)
 
