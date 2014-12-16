@@ -29,6 +29,15 @@ public MainDialogFragment()
 	Buttons.Add(DialogsButton.Neutral, "Skip");
 }
 ```
+In order to link a Command with buttons in the AlertDialog, you have to put some BindingAttribute on your class : 
+```c#
+[BindingElement(Path = "OkCommand", TargetPath = "PositiveButtonEvent")]
+public partial class MainDialogFragment : AlertDialogFragmentBase
+{
+    // ... Your class code ...
+}
+```
+Here, we are binding the OkCommand in your view model to the PositiveButtonEvent of the Dialog. (This could also be done for NeutralButtonEvent and NegativeButtonEvent)
 ***
 
 Then, just like Activity, you have to declare the association between your Fragment and the View in the ActivityDescription.json file.
