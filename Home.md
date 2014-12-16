@@ -14,3 +14,4 @@ _Common_
 _Android_
 * [How to use Bindings in Android views ?](How-to-use-Bindings-in-Android-views)
 * [How to create a dialog ?](How-to-create-a-dialog-with-Android)
+* [Advanced binding](Advanced-binding-in-Android)
