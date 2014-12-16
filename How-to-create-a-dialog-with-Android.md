@@ -46,3 +46,22 @@ Then, just like Activity, you have to declare the association between your Fragm
 	}
 }
 ```
+
+Last step is to declare your Dialog in the MessageDialogService. To do this, you have to add an entry in the Dictionary you pass to initialize the AndroidContainer. (In MyApplication.cs file)
+```c#
+Dictionary<string, Type> views = new Dictionary<string, Type>
+{
+	//specify all your activities here
+	{"First", typeof(FirstActivity)},
+	{"Second", typeof(SecondActivity)},
+};
+Dictionary<string, Type> dialogs = new Dictionary<string, Type>
+{
+	//specify all your dialogs here
+	{"MainDialog", typeof(MainDialogFragment)},
+};
+
+AndroidContainer.CreateInstance<Container>(this, views, dialogs);
+```
+
+Next step : [How to use MessageDialogService to show dialogs](How-to-use-MessageDialogService)
