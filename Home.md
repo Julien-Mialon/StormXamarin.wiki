@@ -12,6 +12,7 @@ _Common_
 * [How to use MessageDialogService ?](How-to-use-MessageDialogService)
 
 _Android_
-* [How to use Bindings in Android views ?](How-to-use-Bindings-in-Android-views)
 * [How to create a dialog ?](How-to-create-a-dialog-with-Android)
+* [How to use Bindings in Android views ?](How-to-use-Bindings-in-Android-views)
+* [How to use Bindings to Adapter properties ?](How-to-use-bindings-to-adapter-properties)
 * [Advanced binding](Advanced-binding-in-Android)
