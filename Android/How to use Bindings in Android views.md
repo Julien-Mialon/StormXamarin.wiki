@@ -2,7 +2,7 @@
 
 The goal of this is to allow you to use Mvvm with binding just like in Xaml but in Android views.
 
-**_Binding is not supported on Adapter properties for now, but it's planned to be_**
+**For adapter properties, check [How to use Bindings to Adapter properties ?](How-to-use-bindings-to-adapter-properties)**
 ***
 ### Setting up your project
 First of all, you need to import both nuget packages ([Storm.Mvvm](https://www.nuget.org/packages/Storm.Mvvm/) and [Storm.Mvvm.Android](https://www.nuget.org/packages/Storm.Mvvm.Android/)) in your Android project.
