@@ -43,3 +43,17 @@ Then, you can use it in your Spinner or ListView with the special "ViewSelector"
 ```
 The ViewSelector have to be a resource of type ViewSelector.
 In order to use the binding, MyCollection should be of type IEnumerable<T> (List<T> or something else) and if you need to update your data during the execution, you have to use an ObservableCollection<T>.
+
+### What if I want to bind to the current selected item of the Spinner ?
+
+You can't, in fact in Spinner the SelectedItem property is in readonly mode and can not be used to set the current item but in case of TwoWay binding, you need to be able to read and write the property. In order to fix that, you can use a BindableSpinner instead. BindableSpinner is an home made class that simply extend Spinner with the ability to read & write the SelectedItem through the property _CurrentItem_ (and the attached event : _CurrentItemChanged_)
+So, if you want to use Spinner and have access to the CurrentItem, simply use the code below : 
+```xml
+<BindableSpinner android:layout_width="120dp"
+		 android:layout_height="wrap_content"
+		 adapter="{Binding MyCollection, ViewSelector={Resource SpinnerAdapter}}"
+		 currentItem="{Binding SelectedItem, Mode=TwoWay, UpdateEvent=CurrentItemChanged}"
+		 />
+```
+
+_You find other view element that have the same issue than Spinner ? Just extend it with a small class or/and contact me to include it in this framework ;-)_
