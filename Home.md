@@ -16,4 +16,5 @@ _Android_
 * [How to use Bindings in Android views ?](How-to-use-Bindings-in-Android-views)
 * [How to use Resources in view files ?](How-to-use-resources-view-files)
 * [How to use Bindings to Adapter properties ?](How-to-use-bindings-to-adapter-properties)
+* [Binding to event and CommandParameter](Binding-to-event-and-CommandParameter)
 * [Advanced binding](Advanced-binding-in-Android)
