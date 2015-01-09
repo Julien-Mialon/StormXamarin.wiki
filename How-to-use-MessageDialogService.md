@@ -7,3 +7,9 @@ Sample :
 IMessageDialogService messageDialogService = Container.Resolve<IMessageDialogService>();
 messageDialogService.Show("MyDialog");
 ```
+
+***
+
+### See also
+
+* [How to use NavigationService ?](How-to-use-NavigationService)
