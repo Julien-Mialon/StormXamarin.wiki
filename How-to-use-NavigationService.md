@@ -22,3 +22,9 @@ public string Foo { get; set; }
 ```
 
 Thanks to this, your property will be auto filled when the Navigation is done. After the call to `base.OnNavigatedTo` has been executed.
+
+***
+
+### See also
+
+* [How to use MessageDialogService ?](How-to-use-MessageDialogService)
