@@ -1,3 +1,5 @@
+### Default ViewModel code
+
 ViewModels can be created in PCL (Portable Class Library) project, the only requirements is to import the [Storm.Mvvm](https://www.nuget.org/packages/Storm.Mvvm/) nuget package.
 
 Next, you can create your class in VisualStudio, just don't forget to extend Storm.Mvvm.ViewModelBase. As ViewModelBase only have one constructor with an IContainer parameters for IoC, you need to create a constructor with same parameters.
@@ -15,6 +17,8 @@ public class MainViewModel : ViewModelBase
 
 ***
 
+### Useful properties
+
 ViewModelBase expose to its descendants some useful property : 
 * `IContainer Container` : the IoC container,
 * `INavigationService NavigationService` : the service to navigate between pages of your application,
@@ -22,6 +26,8 @@ ViewModelBase expose to its descendants some useful property :
 * `ILoggerService LoggerService` : some basic logging function in order to debug your apps.
 
 ***
+
+### Navigation 
 
 You can also override two navigation functions in your ViewModel : 
 ```c#
@@ -39,4 +45,7 @@ public override void OnNavigatedFrom(NavigationArgs e)
 }
 ```
 
-[How to use NavigationService and pass parameters ?](How-to-use-NavigationService)
+***
+
+### See also
+* [How to use NavigationService and pass parameters ?](How-to-use-NavigationService)
