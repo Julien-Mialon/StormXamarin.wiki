@@ -48,4 +48,4 @@ public override void OnNavigatedFrom(NavigationArgs e)
 ***
 
 ### See also
-* [How to use NavigationService and pass parameters ?](How-to-use-NavigationService)
+* [How to pass navigation parameters to ViewModels?](How-to-use-NavigationService)
