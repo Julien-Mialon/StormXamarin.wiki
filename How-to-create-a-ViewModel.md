@@ -16,10 +16,10 @@ public class MainViewModel : ViewModelBase
 ***
 
 ViewModelBase expose to its descendants some useful property : 
-* IContainer Container : the IoC container
-* INavigationService NavigationService : the service to navigate between pages of your application
-* IDispatcherService DispatcherService : in case you need to absolutely run something on the UI Thread, use this
-* ILoggerService LoggerService : some basic logging function in order to debug your apps
+* `IContainer Container` : the IoC container,
+* `INavigationService NavigationService` : the service to navigate between pages of your application,
+* `IDispatcherService DispatcherService` : in case you need to absolutely run something on the UI Thread, use this,
+* `ILoggerService LoggerService` : some basic logging function in order to debug your apps.
 
 ***
 
