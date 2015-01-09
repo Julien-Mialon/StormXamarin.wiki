@@ -73,4 +73,8 @@ Dictionary<string, Type> dialogs = new Dictionary<string, Type>
 AndroidContainer.CreateInstance<Container>(this, views, dialogs);
 ```
 
-Next step : [How to use MessageDialogService to show dialogs](How-to-use-MessageDialogService)
+***
+
+### See also
+
+* [How to use MessageDialogService to show dialogs](How-to-use-MessageDialogService)
