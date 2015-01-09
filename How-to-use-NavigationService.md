@@ -21,4 +21,4 @@ And to receive it in the Second ViewModel, you just have to declare a property F
 public string Foo { get; set; }
 ```
 
-Thanks to this, your property will be auto filled when the Navigation is done.
+Thanks to this, your property will be auto filled when the Navigation is done. After the call to `base.OnNavigatedTo` has been executed.
