@@ -10,7 +10,8 @@ private int _age;
 public int Age
 {
     get { return _age; }
-    set { SetProperty<int>(ref _age, value); } // The <int> is optional since it's inferred during compilation
+    set { SetProperty<int>(ref _age, value); } 
+    // The <int> is optional since it's inferred during compilation
 }
 ```
 
@@ -29,11 +30,13 @@ In order to retrieve the parameters in the other ViewModel, you have two choice 
 
 ```c#
 // Let's say you navigate to the DetailsPage (and associated DetailsViewModel) with this code : 
-NavigationService.PushAsync(PageHelper.Get<DetailsPage>(new Dictionary<string, object>()
-{
-    { "Age", 42 },
-    { "Name", "Bouh"},
-}));
+NavigationService.PushAsync(PageHelper.Get<DetailsPage>(
+    new Dictionary<string, object>()
+    {
+        { "Age", 42 },
+        { "Name", "Bouh"},
+    }
+));
 
 // The code for DetailsViewModel will be like this : 
 // Age is got by the function GetNavigationParameter and Name is auto filled during the navigation process
