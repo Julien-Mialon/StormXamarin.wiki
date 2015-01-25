@@ -86,6 +86,7 @@ DependencyService.Get<T>(); // where T should be the type of the Service
 ```
 
 Below are the service which are registered by default : 
-**_IDialogService_** : help you to display alert message on your pages from your ViewModel.
-**_INavigationService_** : handle all the navigation stuff for you. You already have access to it in your ViewModel.
-**_ICurrentPageService_** : can get the current Page instance. (not recommended for use in ViewModels !)
+
+* **_IDialogService_** : help you to display alert message on your pages from your ViewModel.
+* **_INavigationService_** : handle all the navigation stuff for you. You already have access to it in your ViewModel.
+* **_ICurrentPageService_** : can get the current Page instance. (not recommended for use in ViewModels !)
