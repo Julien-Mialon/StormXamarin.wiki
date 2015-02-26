@@ -5,6 +5,8 @@ Nuget packages :
 * Storm.Mvvm : https://www.nuget.org/packages/Storm.Mvvm/
 * Storm.Mvvm.Android : https://www.nuget.org/packages/Storm.Mvvm.Android/
 
+_[Plans for future](Plans-future)_
+
 Access documentation : 
 
 _Forms_
