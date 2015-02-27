@@ -6,3 +6,4 @@
 
 ## Current working change
 * Check AbstractTemplateSelector for ViewHolderFactory hard coded name + namespace
+* Remove \ from \{ attribute value if its the start character, it's used to escape the bracket to not be considered as a binding expression
