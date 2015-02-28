@@ -7,3 +7,4 @@
 ## Current working change
 * Check AbstractTemplateSelector for ViewHolderFactory hard coded name + namespace
 * Remove \ from \{ attribute value if its the start character, it's used to escape the bracket to not be considered as a binding expression
+* Create DataTemplate class for resources instead of just returning Resource.Id.*DataTemplateId* => can associate ViewHolder (at least type) with it ?
