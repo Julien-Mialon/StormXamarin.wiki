@@ -5,7 +5,4 @@
 * Allow binding in translation Uid or Key
 
 ## Current working change
-* Global resources files (start with <Resources> tag)
-* Custom attribute : 
-    * CommandParameter : global parameter to associate with each command
-    * \<event_name>.CommandParameter : parameter to associate with the command attached to \<event_name>
+* Support {Static MyClass.StaticProperty} in expression
