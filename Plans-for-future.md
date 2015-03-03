@@ -8,4 +8,4 @@
 * Global resources files (start with <Resources> tag)
 * Custom attribute : 
     * CommandParameter : global parameter to associate with each command
-    * <event_name>.CommandParameter : parameter to associate with the command attached to <event_name>
+    * \<event_name>.CommandParameter : parameter to associate with the command attached to <event_name>
