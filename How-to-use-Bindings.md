@@ -133,3 +133,4 @@ So with this framework, to bind your collection, you will need to create a DataT
 		 adapter="{Binding SizeCollection, Template={Resource SizeTemplate}}"
 		 />
 ```
+This is the simple way to display a collection. If you need more advanced control on how your data are displayed like when you use a TemplateSelector, it's also possible. The Binding expression with Collection accept two other property (all of the three are exclusive) TemplateSelector, which need an instance of a ITemplateSelector and Adapter which need an instance of class that implement IAdapter and IMvvmAdapter. The TemplateSelector attribute is easy to use and implement whereas the Adapter one give you full control but need a really good knowledge of how the native Adapter system works in Android.
