@@ -103,5 +103,33 @@ And finally, in order to use it, we create two TextView, one with text in upper 
 		  android:layout_height="wrap_content"
 		  Text="{Binding Text, Converter={Resource MyNewConverter}, ConverterParameter=False}" />
 ```
+To use a resource, just write {Resource KeyOfTheResource}.
 
 *******
+
+In this last part, we will see how to bind collection to ListView or Spinner (dropdown list) and more generally to object that expect an Adapter.
+With Adapter, you need to give the collection of object you want to use and also the view to display them. In order to make easy to use all of this, we have reimplemented the DataTemplate (just like in Windows 8 app).
+So with this framework, to bind your collection, you will need to create a DataTemplate as resources and then when you bind your collection to the adapter property, give your DataTemplate resource key.
+
+```xml
+<Resources xmlns:converters="using:Storm.Mvvm.Converters">
+	<converters:StringFormatConverter Key="StringFormatConverter" />
+	<DataTemplate Key="SizeTemplate">
+		<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+					  android:orientation="horizontal"
+					  android:layout_width="fill_parent"
+					  android:layout_height="fill_parent">
+					  
+			<TextView android:layout_width="wrap_content"
+					  android:layout_height="fill_parent"
+					  text="{Binding Converter={Resource StringFormatConverter}, ConverterParameter='{0}x{0}'}"
+					  />
+		</LinearLayout>
+	</DataTemplate>
+</Resources>
+		  
+<Spinner android:layout_width="150dip"
+		 android:layout_height="wrap_content"
+		 adapter="{Binding SizeCollection, Template={Resource SizeTemplate}}"
+		 />
+```
