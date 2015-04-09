@@ -76,4 +76,4 @@ AndroidContainer.CreateInstance<Container>(this, views, dialogs);
 
 ### See also
 
-* [How to use MessageDialogService to show dialogs](How-to-use-MessageDialogService)
+* [How to use MessageDialogService to show dialogs](How-to-use-NavigationService#message-dialogs)
