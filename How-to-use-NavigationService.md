@@ -27,6 +27,16 @@ In case you want different names for property and navigation parameter, you can 
 
 ***
 
-### See also
+### Message dialogs
 
-* [How to use MessageDialogService ?](How-to-use-MessageDialogService)
+IMessageDialogService is used to display popups/flyouts or alert dialogs in your application. In the same way than the INavigationService, you need to first register your popups with a string key and then use IMessageDialogService instance to Show the popup.
+
+Obviously, you can also pass parameters to the popup in the exact same way than with INavigationService.
+
+Sample : 
+```c#
+IMessageDialogService messageDialogService = Container.Resolve<IMessageDialogService>();
+messageDialogService.Show("MyDialog");
+```
+
+***
