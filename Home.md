@@ -15,6 +15,7 @@ _Common_
 
 _Android_
 * [How to create an activity/fragment](How-to-create-activity-fragment-Android)
+* [Json description file format](json-file-format-Android)
 * [How to create a dialog ?](How-to-create-a-dialog-Android)
 * [How to use Bindings in Android views ?](How-to-use-Bindings-Android)
 * [Step by step project creation](Step-by-step-project-creation)
