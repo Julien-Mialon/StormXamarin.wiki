@@ -18,4 +18,5 @@ _Android_
 * [Json description file format](json-file-format-Android)
 * [How to create a dialog ?](How-to-create-a-dialog-Android)
 * [How to use Bindings in Android views ?](How-to-use-Bindings-Android)
+* [How to use Translations ?](How-to-use-translations-Android)
 * [Step by step project creation](Step-by-step-project-creation)
