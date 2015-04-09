@@ -14,9 +14,7 @@ _Common_
 * [How to navigate between pages ?](How-to-use-NavigationService)
 
 _Android_
-* [How to create a dialog ?](How-to-create-a-dialog-with-Android)
-* [How to use Bindings in Android views ?](How-to-use-Bindings-in-Android-views)
-* [How to use Resources in view files ?](How-to-use-resources-view-files)
-* [How to use Bindings to Adapter properties ?](How-to-use-bindings-to-adapter-properties)
-* [Binding to event and CommandParameter](Binding-to-event-and-CommandParameter)
-* [Advanced binding](Advanced-binding-in-Android)
+* [How to create an activity/fragment](How-to-create-activity-fragment-Android)
+* [How to create a dialog ?](How-to-create-a-dialog-Android)
+* [How to use Bindings in Android views ?](How-to-use-Bindings-Android)
+* [Step by step project creation](Step-by-step-project-creation)
