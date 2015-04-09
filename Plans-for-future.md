@@ -6,3 +6,4 @@
 
 ## Current working change
 * Support {Static MyClass.StaticProperty} in expression
+* Support multiple style inheritance
