@@ -23,6 +23,8 @@ public string Foo { get; set; }
 
 Thanks to this, your property will be auto filled when the Navigation is done. After the call to `base.OnNavigatedTo` has been executed.
 
+In case you want different names for property and navigation parameter, you can use the `[NavigationParameter("Navigation_parameter_name")]` forms instead of just the the simple way.
+
 ***
 
 ### See also
