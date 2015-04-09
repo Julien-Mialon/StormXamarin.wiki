@@ -86,3 +86,5 @@ The json file should contains something like below :
 	"caseSensitivity": false
 }
 ```
+
+All names in this file are case insensitive so feel free to make mistakes ;-)
