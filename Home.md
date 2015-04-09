@@ -7,12 +7,7 @@ Nuget packages :
 
 _[Plans for future](Plans-for-future)_
 
-[test](Android/test)
-
-Access documentation : 
-
-_Forms_
-* [Full documentation](Forms-full-documentation)
+Documentation links : 
 
 _Common_
 * [How to create a ViewModel ?](How-to-create-a-ViewModel)
