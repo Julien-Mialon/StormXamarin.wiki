@@ -11,8 +11,7 @@ Documentation links :
 
 _Common_
 * [How to create a ViewModel ?](How-to-create-a-ViewModel)
-* [How to use NavigationService ?](How-to-use-NavigationService)
-* [How to use MessageDialogService ?](How-to-use-MessageDialogService)
+* [How to use navigate ?](How-to-use-NavigationService)
 
 _Android_
 * [How to create a dialog ?](How-to-create-a-dialog-with-Android)
