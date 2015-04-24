@@ -14,9 +14,9 @@ _Common_
 * [How to navigate between pages ?](How-to-use-NavigationService)
 
 _Android_
-* [How to create an activity/fragment](How-to-create-activity-fragment-Android)
-* [Json description file format](json-file-format-Android)
-* [How to create a dialog ?](How-to-create-a-dialog-Android)
-* [How to use Bindings in Android views ?](How-to-use-Bindings-Android)
-* [How to use Translations ?](How-to-use-translations-Android)
+* [How to create an activity/fragment](How-to-create-activity-and-fragment)
+* [Json description file format](json-file-format)
+* [How to create a dialog ?](How-to-create-a-dialog)
+* [How to use Bindings in Android views ?](How-to-use-Bindings)
+* [How to use Translations ?](How-to-use-translations)
 * [Step by step project creation](Step-by-step-project-creation)
