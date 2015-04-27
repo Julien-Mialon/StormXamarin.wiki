@@ -1,6 +1,5 @@
 ## Top priority
 * Android
-    * Have at least two nuget package to be able to support fragment with Android 2.2 minimal (Support library needed)
     * Support {Static MyClass.StaticProperty} in expression
     * Support multiple style inheritance
 
